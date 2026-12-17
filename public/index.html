@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <title>npm health check</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="npm health check home">
+          <span class="brand-mark">n</span>
+          <span>npm health check</span>
+        </a>
+        <span class="local-badge"><span class="live-dot"></span> Runs locally</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">DEVELOPER TOOLKIT <span> / </span> ENVIRONMENT</p>
+        <h1 id="page-title">Is npm working?</h1>
+        <p class="subtitle">Run a few practical checks on your Node.js and npm setup.</p>
+
+        <div class="summary-card" aria-live="polite">
+          <div class="summary-icon" id="summary-icon" aria-hidden="true">↗</div>
+          <div class="summary-copy">
+            <p class="summary-title" id="summary-title">Ready when you are</p>
+            <p class="summary-detail" id="summary-detail">Checks run on this computer. Nothing is installed globally.</p>
+          </div>
+          <button class="run-button" id="run-button" type="button">
+            <span id="button-label">Run checks</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="checks-section" aria-labelledby="checks-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DIAGNOSTICS</p>
+            <h2 id="checks-heading">What we’ll check</h2>
+          </div>
+          <span class="node-version" id="node-version">Node.js version appears here</span>
+        </div>
+
+        <div class="check-list" id="check-list">
+          <article class="check-card" data-check="cli">
+            <span class="check-icon terminal-icon" aria-hidden="true">&gt;_</span>
+            <div class="check-copy">
+              <h3>npm command</h3>
+              <p>Confirms the npm CLI can start and report its version.</p>
+            </div>
+            <span class="check-status" data-status>Waiting</span>
+          </article>
+          <article class="check-card" data-check="install">
+            <span class="check-icon package-icon" aria-hidden="true">□</span>
+            <div class="check-copy">
+              <h3>Package installation</h3>
+              <p>Installs and loads a tiny local test package in a temporary folder.</p>
+            </div>
+            <span class="check-status" data-status>Waiting</span>
+          </article>
+          <article class="check-card" data-check="registry">
+            <span class="check-icon settings-icon" aria-hidden="true">⌘</span>
+            <div class="check-copy">
+              <h3>Registry configuration</h3>
+              <p>Checks that npm has a valid package registry configured.</p>
+            </div>
+            <span class="check-status" data-status>Waiting</span>
+          </article>
+          <article class="check-card" data-check="connection">
+            <span class="check-icon network-icon" aria-hidden="true">↗</span>
+            <div class="check-copy">
+              <h3>Registry connection <span class="optional-tag">OPTIONAL</span></h3>
+              <p>Checks whether the configured registry is reachable over the network.</p>
+            </div>
+            <span class="check-status" data-status>Waiting</span>
+          </article>
+        </div>
+        <p class="footnote">The install test uses a local fixture and does not change your project or install anything globally. Registry connection may fail when offline.</p>
+      </section>
+
+      <footer>
+        <span>Built for a quick, safe npm sanity check.</span>
+        <span>Node.js built-ins only <span class="footer-dot">·</span> No dependencies</span>
+      </footer>
+    </main>
+  </body>
+</html>

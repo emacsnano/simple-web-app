@@ -1,0 +1,11 @@
+{
+  "name": "npm-health-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local dashboard for checking whether npm is installed and working",
+  "scripts": {
+    "start": "node server.js",
+    "diagnose": "node diagnostics-cli.js",
+    "test": "node --test"
+  }
+}
